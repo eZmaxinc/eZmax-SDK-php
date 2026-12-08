@@ -62,6 +62,8 @@ class EzsigndocumentResponseCompoundV3 implements ModelInterface, ArrayAccess, \
         'pkiEzsigndocumentID' => 'int',
         'fkiEzsignfolderID' => 'int',
         'fkiEzsignfoldersignerassociationIDDeclinedtosign' => 'int',
+        'fkiEzsigntemplateID' => 'int',
+        'sEzsigntemplateDescription' => 'string',
         'dtEzsigndocumentDuedate' => 'string',
         'dtEzsignformCompleted' => 'string',
         'fkiLanguageID' => 'int',
@@ -101,6 +103,8 @@ class EzsigndocumentResponseCompoundV3 implements ModelInterface, ArrayAccess, \
         'pkiEzsigndocumentID' => null,
         'fkiEzsignfolderID' => null,
         'fkiEzsignfoldersignerassociationIDDeclinedtosign' => null,
+        'fkiEzsigntemplateID' => null,
+        'sEzsigntemplateDescription' => null,
         'dtEzsigndocumentDuedate' => null,
         'dtEzsignformCompleted' => null,
         'fkiLanguageID' => null,
@@ -138,6 +142,8 @@ class EzsigndocumentResponseCompoundV3 implements ModelInterface, ArrayAccess, \
         'pkiEzsigndocumentID' => false,
         'fkiEzsignfolderID' => false,
         'fkiEzsignfoldersignerassociationIDDeclinedtosign' => false,
+        'fkiEzsigntemplateID' => false,
+        'sEzsigntemplateDescription' => false,
         'dtEzsigndocumentDuedate' => false,
         'dtEzsignformCompleted' => false,
         'fkiLanguageID' => false,
@@ -255,6 +261,8 @@ class EzsigndocumentResponseCompoundV3 implements ModelInterface, ArrayAccess, \
         'pkiEzsigndocumentID' => 'pkiEzsigndocumentID',
         'fkiEzsignfolderID' => 'fkiEzsignfolderID',
         'fkiEzsignfoldersignerassociationIDDeclinedtosign' => 'fkiEzsignfoldersignerassociationIDDeclinedtosign',
+        'fkiEzsigntemplateID' => 'fkiEzsigntemplateID',
+        'sEzsigntemplateDescription' => 'sEzsigntemplateDescription',
         'dtEzsigndocumentDuedate' => 'dtEzsigndocumentDuedate',
         'dtEzsignformCompleted' => 'dtEzsignformCompleted',
         'fkiLanguageID' => 'fkiLanguageID',
@@ -292,6 +300,8 @@ class EzsigndocumentResponseCompoundV3 implements ModelInterface, ArrayAccess, \
         'pkiEzsigndocumentID' => 'setPkiEzsigndocumentID',
         'fkiEzsignfolderID' => 'setFkiEzsignfolderID',
         'fkiEzsignfoldersignerassociationIDDeclinedtosign' => 'setFkiEzsignfoldersignerassociationIDDeclinedtosign',
+        'fkiEzsigntemplateID' => 'setFkiEzsigntemplateID',
+        'sEzsigntemplateDescription' => 'setSEzsigntemplateDescription',
         'dtEzsigndocumentDuedate' => 'setDtEzsigndocumentDuedate',
         'dtEzsignformCompleted' => 'setDtEzsignformCompleted',
         'fkiLanguageID' => 'setFkiLanguageID',
@@ -329,6 +339,8 @@ class EzsigndocumentResponseCompoundV3 implements ModelInterface, ArrayAccess, \
         'pkiEzsigndocumentID' => 'getPkiEzsigndocumentID',
         'fkiEzsignfolderID' => 'getFkiEzsignfolderID',
         'fkiEzsignfoldersignerassociationIDDeclinedtosign' => 'getFkiEzsignfoldersignerassociationIDDeclinedtosign',
+        'fkiEzsigntemplateID' => 'getFkiEzsigntemplateID',
+        'sEzsigntemplateDescription' => 'getSEzsigntemplateDescription',
         'dtEzsigndocumentDuedate' => 'getDtEzsigndocumentDuedate',
         'dtEzsignformCompleted' => 'getDtEzsignformCompleted',
         'fkiLanguageID' => 'getFkiLanguageID',
@@ -417,6 +429,8 @@ class EzsigndocumentResponseCompoundV3 implements ModelInterface, ArrayAccess, \
         $this->setIfExists('pkiEzsigndocumentID', $data ?? [], null);
         $this->setIfExists('fkiEzsignfolderID', $data ?? [], null);
         $this->setIfExists('fkiEzsignfoldersignerassociationIDDeclinedtosign', $data ?? [], null);
+        $this->setIfExists('fkiEzsigntemplateID', $data ?? [], null);
+        $this->setIfExists('sEzsigntemplateDescription', $data ?? [], null);
         $this->setIfExists('dtEzsigndocumentDuedate', $data ?? [], null);
         $this->setIfExists('dtEzsignformCompleted', $data ?? [], null);
         $this->setIfExists('fkiLanguageID', $data ?? [], null);
@@ -488,6 +502,16 @@ class EzsigndocumentResponseCompoundV3 implements ModelInterface, ArrayAccess, \
 
         if (!is_null($this->container['fkiEzsignfoldersignerassociationIDDeclinedtosign']) && ($this->container['fkiEzsignfoldersignerassociationIDDeclinedtosign'] < 0)) {
             $invalidProperties[] = "invalid value for 'fkiEzsignfoldersignerassociationIDDeclinedtosign', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['fkiEzsigntemplateID']) && ($this->container['fkiEzsigntemplateID'] < 0)) {
+            $invalidProperties[] = "invalid value for 'fkiEzsigntemplateID', must be bigger than or equal to 0.";
+        }
+
+        //if (!is_null($this->container['sEzsigntemplateDescription']) && !preg_match("/^.{0,80}$/", $this->container['sEzsigntemplateDescription'])) {
+        if (!is_null($this->container['sEzsigntemplateDescription']) && !preg_match("/(*UTF8)^.{0,80}$/", $this->container['sEzsigntemplateDescription'])) {
+            //$invalidProperties[] = "invalid value for 'sEzsigntemplateDescription', must be conform to the pattern /^.{0,80}$/.";
+            $invalidProperties[] = "invalid value ".(is_null($this->container['sEzsigntemplateDescription'])?'null':'"'.$this->container['sEzsigntemplateDescription'].'"')." for 'sEzsigntemplateDescription', must be conform to the pattern /^.{0,80}$/.";
         }
 
         if ($this->container['dtEzsigndocumentDuedate'] === null) {
@@ -704,6 +728,83 @@ class EzsigndocumentResponseCompoundV3 implements ModelInterface, ArrayAccess, \
 	//Openapi doesn't cast variable so if you set a value to "1" instead of 1 in a int, it's not casted automatically
         //$this->container['fkiEzsignfoldersignerassociationIDDeclinedtosign'] = $fkiEzsignfoldersignerassociationIDDeclinedtosign;
         $this->container['fkiEzsignfoldersignerassociationIDDeclinedtosign'] = (is_null($fkiEzsignfoldersignerassociationIDDeclinedtosign) ? null : (int) $fkiEzsignfoldersignerassociationIDDeclinedtosign);
+
+        return $this;
+    }
+
+    /**
+     * Gets fkiEzsigntemplateID
+     *
+     * @return int|null
+     */
+    public function getFkiEzsigntemplateID()
+    {
+	//return $this->container['fkiEzsigntemplateID'];
+        return $this->container['fkiEzsigntemplateID'];
+    }
+
+    /**
+     * Sets fkiEzsigntemplateID
+     *
+     * @param int|null $fkiEzsigntemplateID The unique ID of the Ezsigntemplate
+     *
+     * @return self
+     */
+    public function setFkiEzsigntemplateID($fkiEzsigntemplateID)
+    {
+	//Openapi doesn't allow to set a variable to null when it's defined as Non-nullable even if it is the normal way of unsetting a variable
+        //if (is_null($fkiEzsigntemplateID)) {
+            //throw new \InvalidArgumentException('non-nullable fkiEzsigntemplateID cannot be null');
+        //}
+        //if (($fkiEzsigntemplateID < 0)) {
+        if (!is_null($fkiEzsigntemplateID) && ($fkiEzsigntemplateID < 0)) {
+            //throw new \InvalidArgumentException('invalid value for $fkiEzsigntemplateID when calling EzsigndocumentResponseCompoundV3., must be bigger than or equal to 0.');
+            throw new \InvalidArgumentException('invalid value '.(is_null($fkiEzsigntemplateID)?'null':'"'.$fkiEzsigntemplateID.'"').' for fkiEzsigntemplateID when calling EzsigndocumentResponseCompoundV3., must be bigger than or equal to 0.');
+        }
+
+        
+	//Openapi doesn't cast variable so if you set a value to "1" instead of 1 in a int, it's not casted automatically
+        //$this->container['fkiEzsigntemplateID'] = $fkiEzsigntemplateID;
+        $this->container['fkiEzsigntemplateID'] = (is_null($fkiEzsigntemplateID) ? null : (int) $fkiEzsigntemplateID);
+
+        return $this;
+    }
+
+    /**
+     * Gets sEzsigntemplateDescription
+     *
+     * @return string|null
+     */
+    public function getSEzsigntemplateDescription()
+    {
+	//return $this->container['sEzsigntemplateDescription'];
+        return is_null($this->container['sEzsigntemplateDescription']) ? null : trim($this->container['sEzsigntemplateDescription']);
+    }
+
+    /**
+     * Sets sEzsigntemplateDescription
+     *
+     * @param string|null $sEzsigntemplateDescription The description of the Ezsigntemplate
+     *
+     * @return self
+     */
+    public function setSEzsigntemplateDescription($sEzsigntemplateDescription)
+    {
+	//Openapi doesn't allow to set a variable to null when it's defined as Non-nullable even if it is the normal way of unsetting a variable
+        //if (is_null($sEzsigntemplateDescription)) {
+            //throw new \InvalidArgumentException('non-nullable sEzsigntemplateDescription cannot be null');
+        //}
+
+        //if ((!preg_match("/^.{0,80}$/", ObjectSerializer::toString($sEzsigntemplateDescription)))) {
+        if (!is_null($sEzsigntemplateDescription) && (!preg_match("/(*UTF8)^.{0,80}$/", ObjectSerializer::toString($sEzsigntemplateDescription)))) {
+            //throw new \InvalidArgumentException("invalid value for \$sEzsigntemplateDescription when calling EzsigndocumentResponseCompoundV3., must conform to the pattern /^.{0,80}$/.");
+            throw new \InvalidArgumentException("invalid value ".(is_null($sEzsigntemplateDescription)?'null':'"'.$sEzsigntemplateDescription.'"')." for sEzsigntemplateDescription when calling EzsigndocumentResponseCompoundV3., must conform to the pattern /^.{0,80}$/.");
+        }
+
+        
+	//Openapi doesn't cast variable so if you set a value to "1" instead of 1 in a int, it's not casted automatically
+        //$this->container['sEzsigntemplateDescription'] = $sEzsigntemplateDescription;
+        $this->container['sEzsigntemplateDescription'] = (is_null($sEzsigntemplateDescription) ? null : trim((string) $sEzsigntemplateDescription));
 
         return $this;
     }

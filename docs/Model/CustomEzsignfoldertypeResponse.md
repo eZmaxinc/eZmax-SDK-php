@@ -22,5 +22,6 @@ Name | Type | Description | Notes
 **iEzsignfoldertypeFontsizeannotation** | **int** | Font size for annotations | [optional]
 **iEzsignfoldertypeFontsizeformfield** | **int** | Font size for form fields | [optional]
 **eEzsignfoldertypeDocumentmerge** | [**\eZmaxAPI\Model\FieldEEzsignfoldertypeDocumentmerge**](FieldEEzsignfoldertypeDocumentmerge.md) |  | [optional]
+**eEzsignfoldertypeDisposal** | [**\eZmaxAPI\Model\FieldEEzsignfoldertypeDisposal**](FieldEEzsignfoldertypeDisposal.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

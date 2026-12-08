@@ -62,6 +62,8 @@ class EzsignbulksendsignermappingResponseCompoundV3 implements ModelInterface, A
         'pkiEzsignbulksendsignermappingID' => 'int',
         'fkiEzsignbulksendID' => 'int',
         'fkiUserID' => 'int',
+        'sUserLastname' => 'string',
+        'sUserFirstname' => 'string',
         'eEzsignbulksendsignermappingRole' => '\eZmaxAPI\Model\FieldEEzsignbulksendsignermappingRole',
         'sEzsignbulksendsignermappingDescription' => 'string'
     ];
@@ -77,6 +79,8 @@ class EzsignbulksendsignermappingResponseCompoundV3 implements ModelInterface, A
         'pkiEzsignbulksendsignermappingID' => null,
         'fkiEzsignbulksendID' => null,
         'fkiUserID' => null,
+        'sUserLastname' => null,
+        'sUserFirstname' => null,
         'eEzsignbulksendsignermappingRole' => null,
         'sEzsignbulksendsignermappingDescription' => null
     ];
@@ -90,6 +94,8 @@ class EzsignbulksendsignermappingResponseCompoundV3 implements ModelInterface, A
         'pkiEzsignbulksendsignermappingID' => false,
         'fkiEzsignbulksendID' => false,
         'fkiUserID' => false,
+        'sUserLastname' => false,
+        'sUserFirstname' => false,
         'eEzsignbulksendsignermappingRole' => false,
         'sEzsignbulksendsignermappingDescription' => false
     ];
@@ -183,6 +189,8 @@ class EzsignbulksendsignermappingResponseCompoundV3 implements ModelInterface, A
         'pkiEzsignbulksendsignermappingID' => 'pkiEzsignbulksendsignermappingID',
         'fkiEzsignbulksendID' => 'fkiEzsignbulksendID',
         'fkiUserID' => 'fkiUserID',
+        'sUserLastname' => 'sUserLastname',
+        'sUserFirstname' => 'sUserFirstname',
         'eEzsignbulksendsignermappingRole' => 'eEzsignbulksendsignermappingRole',
         'sEzsignbulksendsignermappingDescription' => 'sEzsignbulksendsignermappingDescription'
     ];
@@ -196,6 +204,8 @@ class EzsignbulksendsignermappingResponseCompoundV3 implements ModelInterface, A
         'pkiEzsignbulksendsignermappingID' => 'setPkiEzsignbulksendsignermappingID',
         'fkiEzsignbulksendID' => 'setFkiEzsignbulksendID',
         'fkiUserID' => 'setFkiUserID',
+        'sUserLastname' => 'setSUserLastname',
+        'sUserFirstname' => 'setSUserFirstname',
         'eEzsignbulksendsignermappingRole' => 'setEEzsignbulksendsignermappingRole',
         'sEzsignbulksendsignermappingDescription' => 'setSEzsignbulksendsignermappingDescription'
     ];
@@ -209,6 +219,8 @@ class EzsignbulksendsignermappingResponseCompoundV3 implements ModelInterface, A
         'pkiEzsignbulksendsignermappingID' => 'getPkiEzsignbulksendsignermappingID',
         'fkiEzsignbulksendID' => 'getFkiEzsignbulksendID',
         'fkiUserID' => 'getFkiUserID',
+        'sUserLastname' => 'getSUserLastname',
+        'sUserFirstname' => 'getSUserFirstname',
         'eEzsignbulksendsignermappingRole' => 'getEEzsignbulksendsignermappingRole',
         'sEzsignbulksendsignermappingDescription' => 'getSEzsignbulksendsignermappingDescription'
     ];
@@ -273,6 +285,8 @@ class EzsignbulksendsignermappingResponseCompoundV3 implements ModelInterface, A
         $this->setIfExists('pkiEzsignbulksendsignermappingID', $data ?? [], null);
         $this->setIfExists('fkiEzsignbulksendID', $data ?? [], null);
         $this->setIfExists('fkiUserID', $data ?? [], null);
+        $this->setIfExists('sUserLastname', $data ?? [], null);
+        $this->setIfExists('sUserFirstname', $data ?? [], null);
         $this->setIfExists('eEzsignbulksendsignermappingRole', $data ?? [], null);
         $this->setIfExists('sEzsignbulksendsignermappingDescription', $data ?? [], null);
     }
@@ -450,6 +464,70 @@ class EzsignbulksendsignermappingResponseCompoundV3 implements ModelInterface, A
 	//Openapi doesn't cast variable so if you set a value to "1" instead of 1 in a int, it's not casted automatically
         //$this->container['fkiUserID'] = $fkiUserID;
         $this->container['fkiUserID'] = (is_null($fkiUserID) ? null : (int) $fkiUserID);
+
+        return $this;
+    }
+
+    /**
+     * Gets sUserLastname
+     *
+     * @return string|null
+     */
+    public function getSUserLastname()
+    {
+	//return $this->container['sUserLastname'];
+        return is_null($this->container['sUserLastname']) ? null : trim($this->container['sUserLastname']);
+    }
+
+    /**
+     * Sets sUserLastname
+     *
+     * @param string|null $sUserLastname The last name of the user
+     *
+     * @return self
+     */
+    public function setSUserLastname($sUserLastname)
+    {
+	//Openapi doesn't allow to set a variable to null when it's defined as Non-nullable even if it is the normal way of unsetting a variable
+        //if (is_null($sUserLastname)) {
+            //throw new \InvalidArgumentException('non-nullable sUserLastname cannot be null');
+        //}
+        
+	//Openapi doesn't cast variable so if you set a value to "1" instead of 1 in a int, it's not casted automatically
+        //$this->container['sUserLastname'] = $sUserLastname;
+        $this->container['sUserLastname'] = (is_null($sUserLastname) ? null : trim((string) $sUserLastname));
+
+        return $this;
+    }
+
+    /**
+     * Gets sUserFirstname
+     *
+     * @return string|null
+     */
+    public function getSUserFirstname()
+    {
+	//return $this->container['sUserFirstname'];
+        return is_null($this->container['sUserFirstname']) ? null : trim($this->container['sUserFirstname']);
+    }
+
+    /**
+     * Sets sUserFirstname
+     *
+     * @param string|null $sUserFirstname The first name of the user
+     *
+     * @return self
+     */
+    public function setSUserFirstname($sUserFirstname)
+    {
+	//Openapi doesn't allow to set a variable to null when it's defined as Non-nullable even if it is the normal way of unsetting a variable
+        //if (is_null($sUserFirstname)) {
+            //throw new \InvalidArgumentException('non-nullable sUserFirstname cannot be null');
+        //}
+        
+	//Openapi doesn't cast variable so if you set a value to "1" instead of 1 in a int, it's not casted automatically
+        //$this->container['sUserFirstname'] = $sUserFirstname;
+        $this->container['sUserFirstname'] = (is_null($sUserFirstname) ? null : trim((string) $sUserFirstname));
 
         return $this;
     }

@@ -7,6 +7,8 @@ Name | Type | Description | Notes
 **pkiEzsigndocumentID** | **int** | The unique ID of the Ezsigndocument |
 **fkiEzsignfolderID** | **int** | The unique ID of the Ezsignfolder |
 **fkiEzsignfoldersignerassociationIDDeclinedtosign** | **int** | The unique ID of the Ezsignfoldersignerassociation | [optional]
+**fkiEzsigntemplateID** | **int** | The unique ID of the Ezsigntemplate | [optional]
+**sEzsigntemplateDescription** | **string** | The description of the Ezsigntemplate | [optional]
 **dtEzsigndocumentDuedate** | **string** | The maximum date and time at which the Ezsigndocument can be signed. |
 **dtEzsignformCompleted** | **string** | The date and time at which the Ezsignform has been completed. | [optional]
 **fkiLanguageID** | **int** | The unique ID of the Language.  Valid values:  |Value|Description| |-|-| |1|French| |2|English| | [optional]

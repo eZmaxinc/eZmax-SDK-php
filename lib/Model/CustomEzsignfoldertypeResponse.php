@@ -76,7 +76,8 @@ class CustomEzsignfoldertypeResponse implements ModelInterface, ArrayAccess, \Js
         'iEzsignfoldertypeDeadlinedays' => 'int',
         'iEzsignfoldertypeFontsizeannotation' => 'int',
         'iEzsignfoldertypeFontsizeformfield' => 'int',
-        'eEzsignfoldertypeDocumentmerge' => '\eZmaxAPI\Model\FieldEEzsignfoldertypeDocumentmerge'
+        'eEzsignfoldertypeDocumentmerge' => '\eZmaxAPI\Model\FieldEEzsignfoldertypeDocumentmerge',
+        'eEzsignfoldertypeDisposal' => '\eZmaxAPI\Model\FieldEEzsignfoldertypeDisposal'
     ];
 
     /**
@@ -104,7 +105,8 @@ class CustomEzsignfoldertypeResponse implements ModelInterface, ArrayAccess, \Js
         'iEzsignfoldertypeDeadlinedays' => null,
         'iEzsignfoldertypeFontsizeannotation' => null,
         'iEzsignfoldertypeFontsizeformfield' => null,
-        'eEzsignfoldertypeDocumentmerge' => null
+        'eEzsignfoldertypeDocumentmerge' => null,
+        'eEzsignfoldertypeDisposal' => null
     ];
 
     /**
@@ -130,7 +132,8 @@ class CustomEzsignfoldertypeResponse implements ModelInterface, ArrayAccess, \Js
         'iEzsignfoldertypeDeadlinedays' => false,
         'iEzsignfoldertypeFontsizeannotation' => false,
         'iEzsignfoldertypeFontsizeformfield' => false,
-        'eEzsignfoldertypeDocumentmerge' => false
+        'eEzsignfoldertypeDocumentmerge' => false,
+        'eEzsignfoldertypeDisposal' => false
     ];
 
     /**
@@ -236,7 +239,8 @@ class CustomEzsignfoldertypeResponse implements ModelInterface, ArrayAccess, \Js
         'iEzsignfoldertypeDeadlinedays' => 'iEzsignfoldertypeDeadlinedays',
         'iEzsignfoldertypeFontsizeannotation' => 'iEzsignfoldertypeFontsizeannotation',
         'iEzsignfoldertypeFontsizeformfield' => 'iEzsignfoldertypeFontsizeformfield',
-        'eEzsignfoldertypeDocumentmerge' => 'eEzsignfoldertypeDocumentmerge'
+        'eEzsignfoldertypeDocumentmerge' => 'eEzsignfoldertypeDocumentmerge',
+        'eEzsignfoldertypeDisposal' => 'eEzsignfoldertypeDisposal'
     ];
 
     /**
@@ -262,7 +266,8 @@ class CustomEzsignfoldertypeResponse implements ModelInterface, ArrayAccess, \Js
         'iEzsignfoldertypeDeadlinedays' => 'setIEzsignfoldertypeDeadlinedays',
         'iEzsignfoldertypeFontsizeannotation' => 'setIEzsignfoldertypeFontsizeannotation',
         'iEzsignfoldertypeFontsizeformfield' => 'setIEzsignfoldertypeFontsizeformfield',
-        'eEzsignfoldertypeDocumentmerge' => 'setEEzsignfoldertypeDocumentmerge'
+        'eEzsignfoldertypeDocumentmerge' => 'setEEzsignfoldertypeDocumentmerge',
+        'eEzsignfoldertypeDisposal' => 'setEEzsignfoldertypeDisposal'
     ];
 
     /**
@@ -288,7 +293,8 @@ class CustomEzsignfoldertypeResponse implements ModelInterface, ArrayAccess, \Js
         'iEzsignfoldertypeDeadlinedays' => 'getIEzsignfoldertypeDeadlinedays',
         'iEzsignfoldertypeFontsizeannotation' => 'getIEzsignfoldertypeFontsizeannotation',
         'iEzsignfoldertypeFontsizeformfield' => 'getIEzsignfoldertypeFontsizeformfield',
-        'eEzsignfoldertypeDocumentmerge' => 'getEEzsignfoldertypeDocumentmerge'
+        'eEzsignfoldertypeDocumentmerge' => 'getEEzsignfoldertypeDocumentmerge',
+        'eEzsignfoldertypeDisposal' => 'getEEzsignfoldertypeDisposal'
     ];
 
     /**
@@ -366,6 +372,7 @@ class CustomEzsignfoldertypeResponse implements ModelInterface, ArrayAccess, \Js
         $this->setIfExists('iEzsignfoldertypeFontsizeannotation', $data ?? [], null);
         $this->setIfExists('iEzsignfoldertypeFontsizeformfield', $data ?? [], null);
         $this->setIfExists('eEzsignfoldertypeDocumentmerge', $data ?? [], null);
+        $this->setIfExists('eEzsignfoldertypeDisposal', $data ?? [], null);
     }
 
     /**
@@ -1091,6 +1098,38 @@ class CustomEzsignfoldertypeResponse implements ModelInterface, ArrayAccess, \Js
 	//Openapi doesn't cast variable so if you set a value to "1" instead of 1 in a int, it's not casted automatically
         //$this->container['eEzsignfoldertypeDocumentmerge'] = $eEzsignfoldertypeDocumentmerge;
         $this->container['eEzsignfoldertypeDocumentmerge'] = $eEzsignfoldertypeDocumentmerge;
+
+        return $this;
+    }
+
+    /**
+     * Gets eEzsignfoldertypeDisposal
+     *
+     * @return \eZmaxAPI\Model\FieldEEzsignfoldertypeDisposal|null
+     */
+    public function getEEzsignfoldertypeDisposal()
+    {
+	//return $this->container['eEzsignfoldertypeDisposal'];
+        return $this->container['eEzsignfoldertypeDisposal'];
+    }
+
+    /**
+     * Sets eEzsignfoldertypeDisposal
+     *
+     * @param \eZmaxAPI\Model\FieldEEzsignfoldertypeDisposal|null $eEzsignfoldertypeDisposal eEzsignfoldertypeDisposal
+     *
+     * @return self
+     */
+    public function setEEzsignfoldertypeDisposal($eEzsignfoldertypeDisposal)
+    {
+	//Openapi doesn't allow to set a variable to null when it's defined as Non-nullable even if it is the normal way of unsetting a variable
+        //if (is_null($eEzsignfoldertypeDisposal)) {
+            //throw new \InvalidArgumentException('non-nullable eEzsignfoldertypeDisposal cannot be null');
+        //}
+        
+	//Openapi doesn't cast variable so if you set a value to "1" instead of 1 in a int, it's not casted automatically
+        //$this->container['eEzsignfoldertypeDisposal'] = $eEzsignfoldertypeDisposal;
+        $this->container['eEzsignfoldertypeDisposal'] = $eEzsignfoldertypeDisposal;
 
         return $this;
     }
